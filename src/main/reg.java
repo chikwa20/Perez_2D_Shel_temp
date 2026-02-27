@@ -135,7 +135,7 @@ public class reg extends javax.swing.JFrame {
 
         age.setFont(new java.awt.Font("Arial Black", 0, 11)); // NOI18N
         age.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        age.setText("Age:");
+        age.setText("Birthday:");
         jPanel2.add(age, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 160, 70, 20));
 
         sex.setFont(new java.awt.Font("Arial Black", 0, 11)); // NOI18N
@@ -198,7 +198,7 @@ public class reg extends javax.swing.JFrame {
                     + "VALUES ('"+fname.getText()+"', '"+lname.getText()+"', '"+email.getText()+"', '"+username.getText()+"', '"+pass+"', 'Pending')");
                 */
                 
-                sql = ("INSERT INTO  accounts (email, name, age, gender, addr, pass, type, status) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?)");
+                sql = ("INSERT INTO  accounts (email, name, bd, gender, addr, pass, type, status) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?)");
                 
                 //sql = "INSERT INTO  accounts (email, name, age, sex, addr, pass, type, status) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?)";
                 

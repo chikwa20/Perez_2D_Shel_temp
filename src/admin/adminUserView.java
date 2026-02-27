@@ -50,7 +50,7 @@ public class adminUserView extends javax.swing.JFrame {
     void displayAdmin(){
         config con = new config();
         // Status is column index 5 (0=ID, 1=Email, 2=Name, 3=Age, 4=Gender, 5=Status, 6=Type)
-        String sql = "SELECT a_id AS ID, email AS Email, name AS Name, age AS Age, gender AS Gender, status AS Status, type AS Type FROM accounts";
+        String sql = "SELECT a_id AS ID, email AS Email, name AS Name,bd AS Birthday, gender AS Gender, status AS Status, type AS Type FROM accounts";
         con.displayData(sql, adminAccounts);
     }
     
@@ -367,14 +367,14 @@ public class adminUserView extends javax.swing.JFrame {
 
         add1.setFont(new java.awt.Font("Arial Black", 1, 10)); // NOI18N
         add1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        add1.setText("Status");
+        add1.setText("Approve Account");
         add1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         add1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 add1MouseClicked(evt);
             }
         });
-        jPanel3.add(add1, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 70, 50, -1));
+        jPanel3.add(add1, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 70, 130, -1));
 
         Background.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/admin.png"))); // NOI18N
         jPanel3.add(Background, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
@@ -455,26 +455,30 @@ public class adminUserView extends javax.swing.JFrame {
     }//GEN-LAST:event_register6MouseClicked
 
     private void editMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_editMouseClicked
+        config con = new config();
         int selectedRow = adminAccounts.getSelectedRow();
 
             if (selectedRow == -1) {
                 JOptionPane.showMessageDialog(null, "Please select a user to edit!");
                 return;
             }
-
+            
+            
+//email validation daw ari oi
             // Get data from selected row
-            int id = Integer.parseInt(adminAccounts.getValueAt(selectedRow, 0).toString());
-            String em = adminAccounts.getValueAt(selectedRow, 1).toString();
+            int id = Integer.parseInt(adminAccounts.getValueAt(selectedRow, 0).toString());            
+            String em = adminAccounts.getValueAt(selectedRow, 1).toString();          
             String nm = adminAccounts.getValueAt(selectedRow, 2).toString();
             String ag = adminAccounts.getValueAt(selectedRow, 3).toString();
             String gn = adminAccounts.getValueAt(selectedRow, 4).toString();
             //String type = adminAccounts.getValueAt(selectedRow, 5).toString();
-
+            
+            
             // We need address from DB since it's not shown in table
             String addr = "";
             String type = "";
             try {
-                config con = new config();
+                //config con = new config();
                 java.sql.Connection conn = con.connectDB();
                 java.sql.PreparedStatement pst = conn.prepareStatement("SELECT addr, type FROM accounts WHERE a_id = ?");
                 pst.setInt(1, id);

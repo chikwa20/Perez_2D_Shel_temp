@@ -137,7 +137,7 @@ public class accForm extends javax.swing.JFrame {
         jPanel1.add(sx, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, 250, 30));
 
         ag.setFont(new java.awt.Font("Arial Black", 1, 14)); // NOI18N
-        ag.setText("Age:");
+        ag.setText("Birthday:");
         jPanel1.add(ag, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 110, 250, 30));
 
         em.setFont(new java.awt.Font("Arial Black", 1, 14)); // NOI18N
@@ -242,8 +242,8 @@ public class accForm extends javax.swing.JFrame {
         jPanel9Layout.setHorizontalGroup(
             jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel9Layout.createSequentialGroup()
-                .addGap(0, 51, Short.MAX_VALUE)
-                .addComponent(age, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(0, 88, Short.MAX_VALUE)
+                .addComponent(age, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         jPanel9Layout.setVerticalGroup(
             jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -436,7 +436,7 @@ public class accForm extends javax.swing.JFrame {
 
             try {
                 String hashedPassword = config.hashPassword(password);
-                String sql = "INSERT INTO accounts (email, name, age, gender, addr, pass, type, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+                String sql = "INSERT INTO accounts (email, name, bd, gender, addr, pass, type, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
                 con.addRecord(sql,
                     email.getText(),
                     name.getText(),
@@ -456,7 +456,25 @@ public class accForm extends javax.swing.JFrame {
         } else {
             // ✅ EDIT MODE - UPDATE existing record
             try {
-                String sql = "UPDATE accounts SET name = ?, email = ?, age = ?, gender = ?, addr = ? WHERE a_id = ?";
+                java.sql.Connection checkConn = con.connectDB();
+                java.sql.PreparedStatement checkPst = checkConn.prepareStatement(
+                    "SELECT * FROM accounts WHERE email = ? AND a_id != ?");
+                checkPst.setString(1, email.getText());
+                checkPst.setInt(2, userId);
+                java.sql.ResultSet checkRs = checkPst.executeQuery();
+                if (checkRs.next()) {
+                    JOptionPane.showMessageDialog(null, "EMAIL IS ALREADY USED BY ANOTHER ACCOUNT!");
+                    checkRs.close(); checkPst.close(); checkConn.close();
+                    return; // stop — don't save
+                }
+                checkRs.close(); checkPst.close(); checkConn.close();
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(null, "Validation error: " + e.getMessage());
+                return;
+            }
+            
+            try {
+                String sql = "UPDATE accounts SET name = ?, email = ?, bd = ?, gender = ?, addr = ? WHERE a_id = ?";
                 java.sql.Connection conn = con.connectDB();
                 java.sql.PreparedStatement pst = conn.prepareStatement(sql);
                 pst.setString(1, name.getText());

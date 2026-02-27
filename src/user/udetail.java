@@ -97,7 +97,7 @@ public udetail() {
             try {
                 System.out.println("Loading details for user ID: " + ses.getId());
             java.sql.Connection conn = config.connectDB();
-            String sql = "SELECT email, name, age, gender, addr FROM accounts WHERE a_id = ?";
+            String sql = "SELECT email, name, bd, gender, addr FROM accounts WHERE a_id = ?";
             java.sql.PreparedStatement pst = conn.prepareStatement(sql);
             //  pst.setInt(1, config.loggedInAID);
             pst.setInt(1, ses.getId());  // ✅ Use session ID instead of config.loggedInAID
@@ -110,7 +110,7 @@ public udetail() {
             if (rs.next()) {
                 em.setText("Email: " + rs.getString("email"));
                 nm.setText("Name: " + rs.getString("name"));
-                ag.setText("Age: " + rs.getString("age"));
+                ag.setText("Birthday: " + rs.getString("bd"));
                 sx.setText("Gender: " + rs.getString("gender"));
                 ad.setText("Address: " + rs.getString("addr")); 
              System.out.println("✅ Details loaded successfully!");
@@ -172,7 +172,7 @@ public udetail() {
         jPanel1.add(sx, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 140, 250, 30));
 
         ag.setFont(new java.awt.Font("Arial Black", 1, 14)); // NOI18N
-        ag.setText("Age:");
+        ag.setText("Birthday:");
         ag.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         jPanel1.add(ag, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 100, 250, 30));
 
@@ -307,7 +307,7 @@ public udetail() {
         try {
             config con = new config();
             java.sql.Connection conn = con.connectDB();
-            String sql = "SELECT email, name, age, gender, addr, type FROM accounts WHERE a_id = ?";
+            String sql = "SELECT email, name, bd, gender, addr, type FROM accounts WHERE a_id = ?";
             java.sql.PreparedStatement pst = conn.prepareStatement(sql);
             pst.setInt(1, userId);
             java.sql.ResultSet rs = pst.executeQuery();
@@ -315,7 +315,7 @@ public udetail() {
             if (rs.next()) {
                 String email = rs.getString("email");
                 String name = rs.getString("name");
-                String age = rs.getString("age");
+                String age = rs.getString("bd");
                 String gender = rs.getString("gender");
                 String addr = rs.getString("addr");
                 String type = rs.getString("type");
